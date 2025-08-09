@@ -13,6 +13,7 @@ export function GlobalProvider({ children }) {
   const { data: session } = useSession();
 
   useEffect(() => {
+    console.log('Session:', session);
     if (session && session.user) {
       getUnreadMessageCount().then((res) => {
         if (res.count) setUnreadCount(res.count);
